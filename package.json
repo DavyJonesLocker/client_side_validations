@@ -25,7 +25,7 @@
   "devDependencies": {
     "chrome-launcher": "^1.2.1",
     "oxlint": "^1.72.0",
-    "puppeteer-core": "^25.3.0",
+    "puppeteer-core": "^26.0.0",
     "rolldown": "^1.1.4"
   },
   "main": "dist/client-side-validations.js",
