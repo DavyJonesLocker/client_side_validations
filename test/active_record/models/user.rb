@@ -19,15 +19,8 @@ end
 
 class UserForm
   include ActiveModel::Validations
-  include ActiveRecord::Validations
 
   attr_accessor :name
-
-  validates_uniqueness_of :name, client_validations: { class: User }
-
-  def self.i18n_scope
-    :activerecord
-  end
 
   def new_record?
     true
