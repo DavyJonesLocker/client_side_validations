@@ -407,7 +407,7 @@ en:
       email: "Not an email address"
 ```
 
-Finally we need to add a client side validator. This can be done by hooking into the `ClientSideValidations.validator` object. Create a new file `app/assets/javascripts/rails.validations.customValidators.js`
+Finally we need to add a client side validator. This can be done by hooking into the `ClientSideValidations.validators` object. Create a new file `app/assets/javascripts/rails.validations.customValidators.js`
 
 ```js
 // The options variable is a JSON Object
