@@ -23,10 +23,10 @@
     "test": "test/javascript/run-qunit.mjs"
   },
   "devDependencies": {
-    "chrome-launcher": "^1.2.1",
-    "oxlint": "^1.72.0",
+    "chrome-launcher": "^1.2.3",
+    "oxlint": "^1.100.0",
     "puppeteer-core": "^26.3.0",
-    "rolldown": "^1.1.4"
+    "rolldown": "^1.6.0"
   },
   "main": "dist/client-side-validations.js",
   "module": "dist/client-side-validations.esm.js",

@@ -1,12 +1,12 @@
 /*!
  * Client Side Validations JS - v25.0.0 (https://github.com/DavyJonesLocker/client_side_validations)
- * Copyright (c) 2026 Geremia Taglialatela, Brian Cardarella
+ * Copyright (c) 2027 Geremia Taglialatela, Brian Cardarella
  * Licensed under MIT (https://opensource.org/licenses/mit-license.php)
  */
 (function(global, factory) {
 	typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory() : typeof define === "function" && define.amd ? define([], factory) : (global = typeof globalThis !== "undefined" ? globalThis : global || self, global.ClientSideValidations = factory());
 })(this, function() {
-	//#region src/events.js
+	// src/events.js
 	const boundEventListeners = /* @__PURE__ */ new WeakMap();
 	const addBoundEventListener = (element, eventName, listener) => {
 		element.addEventListener(eventName, listener);
@@ -34,8 +34,7 @@
 			detail
 		}));
 	};
-	//#endregion
-	//#region src/utils.js
+	// src/utils.js
 	const arrayHasValue = (value, otherValues) => {
 		for (let i = 0, l = otherValues.length; i < l; i++) if (value === otherValues[i]) return true;
 		return false;
@@ -74,8 +73,7 @@
 	const isValuePresent = (value) => {
 		return !/^\s*$/.test(value || "");
 	};
-	//#endregion
-	//#region src/core.js
+	// src/core.js
 	const isNamedInputElement = (element) => {
 		return isInputElement(element) && element.name != null && element.name !== "";
 	};
@@ -300,16 +298,14 @@
 			else enableForms();
 		}
 	};
-	//#endregion
-	//#region src/validators/local/absence_presence.js
+	// src/validators/local/absence_presence.js
 	const absenceLocalValidator = (element, options) => {
 		if (isValuePresent(element.value)) return options.message;
 	};
 	const presenceLocalValidator = (element, options) => {
 		if (!isValuePresent(element.value)) return options.message;
 	};
-	//#endregion
-	//#region src/validators/local/acceptance.js
+	// src/validators/local/acceptance.js
 	const DEFAULT_ACCEPT_OPTION = ["1", true];
 	const isTextAccepted = (value, acceptOption) => {
 		if (!acceptOption) acceptOption = DEFAULT_ACCEPT_OPTION;
@@ -322,8 +318,7 @@
 		if (element.type === "text") valid = isTextAccepted(element.value, options.accept);
 		if (!valid) return options.message;
 	};
-	//#endregion
-	//#region src/validators/local/format.js
+	// src/validators/local/format.js
 	const isMatching = (value, regExpOptions) => {
 		return new RegExp(regExpOptions.source, regExpOptions.options).test(value);
 	};
@@ -335,8 +330,7 @@
 		if (options.allow_blank && !isValuePresent(value)) return;
 		if (!hasValidFormat(value, options.with, options.without)) return options.message;
 	};
-	//#endregion
-	//#region src/validators/local/numericality.js
+	// src/validators/local/numericality.js
 	const VALIDATIONS$1 = {
 		even: (a) => {
 			return parseInt(a, 10) % 2 === 0;
@@ -403,8 +397,7 @@
 		const formattedValue = formatValue(element);
 		return runValidations$1(formattedValue, form, options);
 	};
-	//#endregion
-	//#region src/validators/local/length.js
+	// src/validators/local/length.js
 	const VALIDATIONS = {
 		is: (a, b) => {
 			return a === parseInt(b, 10);
@@ -428,8 +421,7 @@
 		if (options.allow_blank && !isValuePresent(value)) return;
 		return runValidations(value.length, options);
 	};
-	//#endregion
-	//#region src/validators/local/exclusion_inclusion.js
+	// src/validators/local/exclusion_inclusion.js
 	const isInList = (value, otherValues) => {
 		const normalizedOtherValues = [];
 		for (const otherValueIndex in otherValues) normalizedOtherValues.push(otherValues[otherValueIndex].toString());
@@ -450,8 +442,7 @@
 		const value = element.value;
 		if (!isIncluded(value, options, true)) return options.message;
 	};
-	//#endregion
-	//#region src/validators/local/confirmation.js
+	// src/validators/local/confirmation.js
 	const confirmationLocalValidator = (element, options) => {
 		let value = element.value;
 		let confirmationValue = document.getElementById(`${element.id}_confirmation`).value;
@@ -461,8 +452,7 @@
 		}
 		if (value !== confirmationValue) return options.message;
 	};
-	//#endregion
-	//#region src/validators/local/uniqueness.js
+	// src/validators/local/uniqueness.js
 	const isLocallyUnique = (element, value, otherValue, caseSensitive) => {
 		if (!caseSensitive) {
 			value = value.toLowerCase();
@@ -493,8 +483,7 @@
 		});
 		if (!valid) return options.message;
 	};
-	//#endregion
-	//#region src/index.js
+	// src/index.js
 	ClientSideValidations.validators.local = {
 		absence: absenceLocalValidator,
 		presence: presenceLocalValidator,
@@ -620,6 +609,5 @@
 	function isCommonJS() {
 		return typeof exports === "object" && typeof module !== "undefined";
 	}
-	//#endregion
 	return ClientSideValidations;
 });
