@@ -1,5 +1,9 @@
 # Changelog
 
+## 25.0.1 / 2027-01-02
+
+* [BUGFIX] Do not reuse the `too_short` message for `maximum` in the length validator (#1068)
+
 ## 25.0.0 / 2026-07-05
 
 * [FEATURE] Breaking change: Remove unused JavaScript source exports

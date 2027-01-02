@@ -48,7 +48,7 @@
     "dist",
     "src/**/*.js"
   ],
-  "version": "25.0.0",
+  "version": "25.0.1",
   "directories": {
     "lib": "lib",
     "test": "test"
