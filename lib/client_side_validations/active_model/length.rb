@@ -17,9 +17,8 @@ module ClientSideValidations
             count = resolve_proc(count, model)
           end
 
-          options[:message] = options[message_type] if options[message_type].present?
-          options.delete(:message) if options[:message].nil?
-          hash[:messages][option] = model.errors.generate_message(attribute, message_type, options.merge(count: count))
+          message = options[message_type].presence || options[:message]
+          hash[:messages][option] = model.errors.generate_message(attribute, message_type, options.merge(count: count, message: message))
           hash[option] = count
         end
 
